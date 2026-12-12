@@ -141,6 +141,21 @@ def test_invalid_domains_v2():
     assert exitcode == 1
 
 
+def test_invalid_domains_suffix_v2():
+    filename = "invalid_domains_suffix.json"
+    sub_folders = invalid_sub_folders()
+    dir = invalid_file_path(V2_VERSION) + sub_folders["usecase_issues"]
+    schema = schema_fixture(V2_VERSION)
+    o_args = format_optional_args(s = schema)
+    full_path = os.path.join(dir, filename)
+    required_args = format_required_args(full_path, V2_VERSION)
+    out, err, exitcode = run_args(required_args, o_args)
+    expected_msg = "In check_domains: {'status': {'DOMAINS_ERROR': 'Domains contains subdomains of other domains: foo.universityofcalifornia.edu'}}"
+    result = re.search(rf"{expected_msg}", out, re.MULTILINE)
+    assert bool(result) is True
+    assert exitcode == 1
+
+
 def test_invalid_continent_name_code_pair_v2():
     filename = "invalid_continent_name_code_pair.json"
     sub_folders = invalid_sub_folders()

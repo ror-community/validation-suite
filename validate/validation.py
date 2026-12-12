@@ -211,9 +211,9 @@ class Validate_Tests_V2:
         domains = vh.File['domains']
         domains = list(filter(None, domains))
         # check whether subdomains of other domains listed in the same ROR record exist
-        substring_matches = vh.check_substrings(domains)
-        if len(substring_matches) > 0:
-            msg['DOMAINS_ERROR'] = "Domains contains subdomains of other domains: " + ", ".join(substring_matches)
+        subdomains = vh.check_subdomains(domains)
+        if len(subdomains) > 0:
+            msg['DOMAINS_ERROR'] = "Domains contains subdomains of other domains: " + ", ".join(subdomains)
         return vh.handle_check(name,msg), None
 
 
